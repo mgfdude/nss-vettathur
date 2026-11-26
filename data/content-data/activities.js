@@ -137,6 +137,18 @@ const ACTIVITIES = [
     image: BASE_PATH + "assets/images/thumbnail/Youth-Festival-2026.JPG",
     link: "update-soon.html",
     impact: { volunteers: 50, hours: 2, beneficiaries: 100 }
+  },
+
+  {
+    id: "act-12",
+    title: "Independence Day 2026",
+    category: "work",
+    date: "2026-08-15",
+    displayDate: "15 August 2026",
+    description: "",
+    image: BASE_PATH + "assets/images/thumbnail/Independence-Day-2026.JPG",
+    link: "update-soon.html",
+    impact: { volunteers: 50, hours: 2, beneficiaries: 100 }
   }
 
 ];

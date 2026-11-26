@@ -115,7 +115,7 @@ function renderAlbums() {
   grid.innerHTML = filtered.map(al => `
     <div data-album-id="${al.id}" class="album-card group cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
       <div class="h-56 relative overflow-hidden">
-        <img src="${al.cover}" alt="${al.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <img src="${al.cover}" alt="${al.title}" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
         <span class="absolute top-4 left-4 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/95 text-secondary shadow-sm">${al.year}</span>
         <span class="absolute bottom-4 right-4 text-xs font-semibold text-white bg-slate-900/80 px-2 py-1 rounded backdrop-blur">
@@ -167,6 +167,8 @@ function showActiveImage() {
   const previews = document.getElementById("lightbox-previews");
 
   imgFrame.style.opacity = "0";
+  imgFrame.decoding = "async";
+  imgFrame.fetchPriority = "high";
 
 setTimeout(() => {
 
@@ -251,11 +253,17 @@ function renderThumbnails() {
   const previews = document.getElementById("lightbox-previews");
   if (!previews) return;
 
-  previews.innerHTML = activeImages.map((img, idx) => `
+  previews.innerHTML = activeImages.map((img, idx) => {
+    const thumbnail = (img.includes("assets/images/thumbnail/")
+      ? img.replace("assets/images/thumbnail/", "assets/images/gallery/thumbnails/covers/")
+      : img.replace("assets/images/gallery/", "assets/images/gallery/thumbnails/"))
+      .replace(/\.(?:jpe?g)$/i, ".jpg");
+    return `
     <button data-idx="${idx}" class="w-14 h-14 rounded overflow-hidden border-2 border-transparent transition-all opacity-50 hover:opacity-100 flex-shrink-0 cursor-pointer">
-      <img src="${img}" class="w-full h-full object-cover">
+      <img src="${thumbnail}" alt="Photo ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover">
     </button>
-  `).join('');
+  `;
+  }).join('');
 
   previews.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", (e) => {
